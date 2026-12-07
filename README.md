@@ -1,42 +1,29 @@
-# Image and Video Transfer via CSV Encoding
+# CSV to BMP image converter
 
-## Overview
-This project implements an innovative method for transferring images using a CSV-based encoding approach. The concept is to convert image pixel data into structured numerical values, store them in a CSV file, and reconstruct the image on the receiving end. This technique lays the foundation for future real-time video transmission and has significant applications in robotics and constrained network environments.
+A small C++ program that rebuilds an image from a text file. It reads the colour of every pixel from a CSV file and writes a 24-bit BMP, including the file headers and row padding, without any image library.
 
-## Current Features
-- **CSV-Based Image Encoding**: Converts an image into a structured CSV format where each pixel is stored as `R|G|B` values.
-- **BMP Image Reconstruction**: Reads the CSV file, processes the pixel values, and reconstructs a high-quality BMP image.
-- **Scalability for Video**: The structure allows for sequential frame processing, paving the way for real-time video transmission.
-- **Error Handling**: Ensures data integrity by validating CSV input and reporting inconsistencies in pixel formatting.
-- **Efficient Memory Management**: Uses optimized data structures to handle large image resolutions without excessive memory consumption.
+I wrote it to understand how an image is stored and how it could be sent as plain numbers.
 
-## Future Development Goals
-- **Real-Time Video Transmission**: Extending the system to support multiple frame processing for seamless video streaming.
-- **Performance Optimization**: Enhancing encoding/decoding speed for reduced processing time.
-- **Compression Techniques**: Implementing efficient compression to minimize bandwidth usage during transmission.
-- **Networking Integration**: Developing network-based functionality for remote image and video transfer.
+## Input format
 
-## How It Works
-1. The program reads a CSV file where each pixel is stored as `R|G|B` values.
-2. It processes the pixel values into a structured 2D array.
-3. It reconstructs the image and saves it as a BMP file.
-4. This process sets the stage for future expansion into live video streaming.
+Each line of the CSV is one row of the image. Each value is one pixel, written as `R|G|B`:
 
-## Usage
-1. Prepare an image and convert it to a CSV format following the expected `R|G|B` structure.
-2. Ensure the CSV file adheres to the required resolution and format.
-3. Compile and run the program to generate a BMP image.
-
-```sh
- g++ -o image_converter image_converter.cpp
- ./image_converter
+```
+255|0|0,0|255|0,0|0|255
 ```
 
-## Dependencies
-- C++ Standard Library
-- A CSV-formatted image dataset
-- A compiler that supports C++ (e.g., `g++`)
+Every row must have the same number of pixels. The maximum size is 1920 × 1080.
 
-## Author
-This project was developed as a groundbreaking approach for efficient image transmission, pushing the boundaries of how images and videos can be shared in resource-constrained environments. Its future potential in robotics and real-time streaming opens exciting possibilities for innovation.
+## Run it
 
+```sh
+g++ -o image_converter image.c++
+./image_converter
+```
+
+The program reads `image_pixels.csv` and writes `output.bmp`. To use another file, change the name in `main()`. The other CSV files in this repository are test images.
+
+## Limits
+
+- It only converts CSV to BMP. It does not create the CSV from a photo.
+- CSV files are much larger than the image, so this is an experiment and not a compression method.
